@@ -1,0 +1,535 @@
+<?xml version="1.0" encoding="utf-8"?>
+<widget id="edu.byu.risk.AdvancedContainer" pluginWidget="true" needsEntityContext="true" offlineCapable="true"
+        supportedPlatform="Web"
+        xmlns="http://www.mendix.com/widget/1.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.mendix.com/widget/1.0/ ../node_modules/mendix/custom_widget.xsd">
+    <name>Advanced Container</name>
+    <description>An Advanced Container Widget</description>
+    <icon/>
+    <properties>
+        <propertyGroup caption="General">
+            <propertyGroup caption="Rendering">
+                <property key="rootElementType" type="enumeration" defaultValue="div">
+                    <caption>Root Element Type</caption>
+                    <description>The type of HTML element that will be used for the root of this widget</description>
+                    <enumerationValues>
+                        <enumerationValue key="div">Div</enumerationValue>
+                        <enumerationValue key="section">Section</enumerationValue>
+                        <enumerationValue key="article">Article</enumerationValue>
+                        <enumerationValue key="header">Header</enumerationValue>
+                        <enumerationValue key="footer">Footer</enumerationValue>
+                        <enumerationValue key="main">Main</enumerationValue>
+                        <enumerationValue key="nav">Nav</enumerationValue>
+                        <enumerationValue key="aside">Aside</enumerationValue>
+                        <enumerationValue key="details">Details</enumerationValue>
+                        <enumerationValue key="figure">Figure</enumerationValue>
+                        <enumerationValue key="hgroup">HGroup</enumerationValue>
+                        <enumerationValue key="ol">Ordered List</enumerationValue>
+                        <enumerationValue key="ul">Unordered List</enumerationValue>
+                        <enumerationValue key="li">List Item</enumerationValue>
+                        <enumerationValue key="fieldset">Fieldset</enumerationValue>
+                    </enumerationValues>
+                </property>
+                <property key="details_summary" type="string" required="false" defaultValue="Further Details">
+                    <caption>Summary</caption>
+                    <description>The content of the `summary` HTML tag associated with the `Details` root element type</description>
+                </property>
+                <property key="figure_caption" type="string" required="false" multiline="true">
+                    <caption>Caption</caption>
+                    <description>The figure caption associated with containers with root element type set to `Figure`</description>
+                </property>
+                <property key="fieldset_legend" type="string" required="false">
+                    <caption>Legend / Header</caption>
+                    <description>A descriptive name for the collection of fields contained within this Fieldset Container</description>
+                </property>
+                <property key="displayMode" type="enumeration" defaultValue="block">
+                    <caption>Display Mode</caption>
+                    <description>The `display` CSS Value that will be used to render this container</description>
+                    <enumerationValues>
+                        <enumerationValue key="block">Block</enumerationValue>
+                        <enumerationValue key="inline-block">Inline Block</enumerationValue>
+                        <enumerationValue key="flex">Flex</enumerationValue>
+                        <enumerationValue key="flex">As List-Item</enumerationValue>
+                        <enumerationValue key="none">None (Hidden)</enumerationValue>
+                    </enumerationValues>
+                </property>
+            </propertyGroup>
+            <propertyGroup caption="Events">
+                <property key="onClick" type="action">
+                    <caption>On Click</caption>
+                    <description/>
+                </property>
+                <property key="contextMenu_enabled" type="boolean" defaultValue="false">
+                    <caption>Custom Context Menu</caption>
+                    <description>When enabled, this will override the default browser context / right click menu with a custom menu</description>
+                </property>
+                <property key="contextMenu_content" type="widgets" required="false">
+                    <caption>Context Menu Content</caption>
+                    <description>The widget dropzone used for the Context Menu when not configured using the list property</description>
+                </property>
+                <property key="contextMenu_mode" type="enumeration" defaultValue="list">
+                    <caption>Context Menu Mode<caption>
+                    <description>Whether to configure the context menu through a configuration list or through a single widget dropzone</description>
+                    <enumerationValues>
+                        <enumerationValue key="list">Configuration List</enumerationValue>
+                        <enumerationValue key="content">Custom Widgets</enumerationValue>
+                    </enumerationValues>
+                </property>
+                <property key="contentMenu_items" type="object" isList="true" required="false">
+                    <caption>Context Menu Items</caption>
+                    <description>The items that will be available in the custom context menu</description>
+                    <properties>
+                        <propertyGroup caption="Context Menu Item">
+                            <property key="contextMenu_item_caption" type="string" defaultValue="New Item">
+                                <caption>Display Name</caption>
+                                <description>The text that will be displayed for this context menu option</description>
+                            </property>
+                            <property key="contextMenu_item_caption" type="action">
+                                <caption>Action</caption>
+                                <description>The action that will be called when this item is clicked</description>
+                            </property>
+                        </propertyGroup>
+                    </properties>
+                </property>
+                <property key="contextMenu_addTextOptions" type="boolean" defaultValue="true">
+                    <caption>Add Text Options</caption>
+                    <description>Whether items should be added for `cut`, `copy`, and `paste` functionality</description>
+                </property>
+            </propertyGroup>
+        </propertyGroup>
+        <propertyGroup caption="Layouts">
+            <property key="rows" type="object" isList="true" required="false">
+                <caption>Rows</caption>
+                <description>When Rows (or Columns contained by a row) are configured here, this widget will provide multiple widget dropzones and will render akin to the standard Layout Grid widget</description>
+                <properties>
+                    <propertyGroup caption="Row Settings">
+                        <property key="row_columnAlignment" type="enumeration" defaultValue="top">
+                            <caption>Default Column Alignment</caption>
+                            <description>The default vertical alignment of widgets inside one of this row's columns<description>
+                            <enumerationValues>
+                                <enumerationValue key="top">Top</enumerationValue>
+                                <enumerationValue key="center">Center</enumerationValue>
+                                <enumerationValue key="bottom">Bottom</enumerationValue>
+                            </enumerationValues>
+                        </property>
+                        <property key="row_columnSpacing" type="boolean" defaultValue="true">
+                            <caption>Spacing Between Columns</caption>
+                            <description>Whether child columns should be separated from each other by a fixed spacing value<description>
+                        </property>
+                        <property key="row_columnSpacing_value" type="enumeration" defaultValue="m">
+                            <caption>Column Spacing Value</caption>
+                            <description>The amount of spacing that should be added between each column<description>
+                            <enumerationValues>
+                                <enumerationValue key="sm">Small</enumerationValue>
+                                <enumerationValue key="med">Medium</enumerationValue>
+                                <enumerationValue key="lg">Large</enumerationValue>
+                                <enumerationValue key="custom">Custom</enumerationValue>
+                            </enumerationValues>
+                        </property>
+                        <property key="row_columnSpacing_value_custom" type="string" defaultValue="16px" required="false">
+                            <caption>Custom Spacing Value</caption>
+                            <description>A CSS Expression providing the width between two columns on a given display row<description>
+                        </property>
+                    </propertyGroup>
+                    <propertyGroup caption="Columns">
+                        <property key="row_columns" type="object" isList="true" required="true">
+                            <caption>Columns</caption>
+                            <description>Individual Columns contained within this logical Row<description>
+                            <properties>
+                                <propertyGroup caption="Column Settings">
+                                    <property key="col_content" type="widgets" required="false">
+                                        <caption>Column Content</caption>
+                                        <description>These widgets will be rendered inside this column</description>
+                                    </property>
+                                    <property key="col_alignment" type="enumeration" defaultValue="default">
+                                        <caption>Column Alignment</caption>
+                                        <description>The vertical alignment of widgets within this Column<description>
+                                        <enumerationValues>
+                                            <enumerationValue key="default">Row Default</enumerationValue>
+                                            <enumerationValue key="top">Top</enumerationValue>
+                                            <enumerationValue key="center">Center</enumerationValue>
+                                            <enumerationValue key="bottom">Bottom</enumerationValue>
+                                        </enumerationValues>
+                                    </property>
+                                </propertyGroup>
+                                <propertyGroup caption="Column Sizing">
+                                    <property key="col_width_desktop" type="enumeration" defaultValue="autofill">
+                                        <caption>Desktop Width</caption>
+                                        <description/>
+                                        <enumerationValues>
+                                            <enumerationValue key="autofill">Auto-fill</enumerationValue>
+                                            <enumerationValue key="autofit">Auto-fit Content</enumerationValue>
+                                            <enumerationValue key="weighted">Weighted</enumerationValue>
+                                            <enumerationValue key="percent">Percent</enumerationValue>
+                                            <enumerationValue key="fixed">Fixed</enumerationValue>
+                                            <enumerationValue key="manual">Manual</enumerationValue>
+                                        </enumerationValues>
+                                    </property>
+                                    <property key="col_width_desktop_weighted" type="integer" defaultValue="1">
+                                        <caption>Desktop size</caption>
+                                        <description>A weight value for the size of this Column relative to other Auto-fill and Weighted Columns (ex: 2 = twice the width of an Auto-fill Column)</description>
+                                    </property>
+                                    <property key="col_width_desktop_percent" type="integer" defaultValue="1">
+                                        <caption>Desktop size</caption>
+                                        <description>The percentage of the row this Column should take up (ignoring spacing)</description>
+                                    </property>
+                                    <property key="col_width_desktop_fixed" type="integer" defaultValue="1">
+                                        <caption>Desktop size</caption>
+                                        <description>The exact number of pixels wide this Column should be</description>
+                                    </property>
+                                    <property key="col_width_desktop_manual" type="integer" defaultValue="1">
+                                        <caption>Desktop size</caption>
+                                        <description>The Mendix sizing value representing the width of this Column (ex: 1 = 1/12 the width of the row ignoring spacing)</description>
+                                    </property>
+                                    <property key="col_width_tablet" type="enumeration" defaultValue="autofill">
+                                        <caption>Tablet Width</caption>
+                                        <description/>
+                                        <enumerationValues>
+                                            <enumerationValue key="autofill">Auto-fill</enumerationValue>
+                                            <enumerationValue key="autofit">Auto-fit Content</enumerationValue>
+                                            <enumerationValue key="weighted">Weighted</enumerationValue>
+                                            <enumerationValue key="percent">Percent</enumerationValue>
+                                            <enumerationValue key="fixed">Fixed</enumerationValue>
+                                            <enumerationValue key="manual">Manual</enumerationValue>
+                                        </enumerationValues>
+                                    </property>
+                                    <property key="col_width_tablet_weighted" type="integer" defaultValue="1">
+                                        <caption>Tablet size</caption>
+                                        <description>A weight value for the size of this Column relative to other Auto-fill and Weighted Columns (ex: 2 = twice the width of an Auto-fill Column)</description>
+                                    </property>
+                                    <property key="col_width_tablet_percent" type="integer" defaultValue="1">
+                                        <caption>Tablet size</caption>
+                                        <description>The percentage of the row this Column should take up (ignoring spacing)</description>
+                                    </property>
+                                    <property key="col_width_tablet_fixed" type="integer" defaultValue="1">
+                                        <caption>Tablet size</caption>
+                                        <description>The exact number of pixels wide this Column should be</description>
+                                    </property>
+                                    <property key="col_width_tablet_manual" type="integer" defaultValue="1">
+                                        <caption>Tablet size</caption>
+                                        <description>The Mendix sizing value representing the width of this Column (ex: 1 = 1/12 the width of the row ignoring spacing)</description>
+                                    </property>
+                                    <property key="col_width_phone" type="enumeration" defaultValue="autofill">
+                                        <caption>Phone Width</caption>
+                                        <description/>
+                                        <enumerationValues>
+                                            <enumerationValue key="autofill">Auto-fill</enumerationValue>
+                                            <enumerationValue key="autofit">Auto-fit Content</enumerationValue>
+                                            <enumerationValue key="weighted">Weighted</enumerationValue>
+                                            <enumerationValue key="fixed">Fixed</enumerationValue>
+                                            <enumerationValue key="percent">Percent</enumerationValue>
+                                            <enumerationValue key="manual">Manual</enumerationValue>
+                                        </enumerationValues>
+                                    </property>
+                                    <property key="col_width_mobile_weighted" type="integer" defaultValue="1">
+                                        <caption>Mobile size</caption>
+                                        <description>A weight value for the size of this Column relative to other Auto-fill and Weighted Columns (ex: 2 = twice the width of an Auto-fill Column)</description>
+                                    </property>
+                                    <property key="col_width_mobile_percent" type="integer" defaultValue="1">
+                                        <caption>Mobile size</caption>
+                                        <description>The percentage of the row this Column should take up (ignoring spacing)</description>
+                                    </property>
+                                    <property key="col_width_mobile_fixed" type="integer" defaultValue="1">
+                                        <caption>Mobile size</caption>
+                                        <description>The exact number of pixels wide this Column should be</description>
+                                    </property>
+                                    <property key="col_width_mobile_manual" type="integer" defaultValue="1">
+                                        <caption>Mobile size</caption>
+                                        <description>The Mendix sizing value representing the width of this Column (ex: 1 = 1/12 the width of the row ignoring spacing)</description>
+                                    </property>
+                                </propertyGroup>
+                                <propertyGroup caption="Attribute Updates">
+                                    <property key="col_childRules" type="object" isList="true" required="false">
+                                        <caption>Attribute Update Rules</caption>
+                                        <description>Child elements contained within this Container that match one of these rules will have their HTML Attributes updated to the configured values. If this rule applies to multiple columns or rows, it should be added to this column's row or the top-level widget instead.</description>
+                                        <properties>
+                                            <propertyGroup caption="Rule Configuration">
+                                                <property key="col_childRule_selector" type="textTemplate">
+                                                    <caption>Target Selector</caption>
+                                                    <description>A valid CSS selector matching only the elements that should be modified by this rule</description>
+                                                </property>
+                                                <property key="col_childRule_attributes" type="object" isList="true" required="false">
+                                                    <caption>HTML Attributes<caption>
+                                                    <description>These HTML Attributes will be updated on children matching the provided Target Selector</description>
+                                                    <properties>
+                                                        <propertyGroup caption="Configuration">
+                                                            <property key="col_childRule_attribute_name" type="string">
+                                                                <caption>Attribute Name</caption>
+                                                                <description>The name of the Attribute to be updated on children matching this rule</description>
+                                                            </property>
+                                                            <property key="col_childRule_attribute_method" type="enumeration" defaultValue="override">
+                                                                <caption>Update Method</caption>
+                                                                <description>The method that should be used when updating this attribute. `Override` will wipe the current value and set the configured value in its place. `Apppend` will space append the configured value to the end of the normal attribute value. `Disabled` will do nothing and this attribute will not be updated.</description>
+                                                                <enumerationValues>
+                                                                    <enumerationValue key="override">Override</enumerationValue>
+                                                                    <enumerationValue key="append">Append</enumerationValue>
+                                                                    <enumerationValue key="disabled">Disabled</enumerationValue>
+                                                                </enumerationValues>
+                                                            </property>
+                                                            <property key="col_childRule_attribute_value" type="textTemplate">
+                                                                <caption>Updated Value</caption>
+                                                                <description>The targeted attribute will be updated to this value using the configured method</description>
+                                                            </property>
+                                                            <property key="col_childRule_attribute_condition" type="expression">
+                                                                <caption>Update Condition</caption>
+                                                                <description>This attribute will only be updated when this expression returns `true`</description>
+                                                                <returnType type="Boolean"/>
+                                                            </property>
+                                                        </propertyGroup>
+                                                    </properties>
+                                                </property>
+                                                <property key="col_childRule_setAsPlaceholder" type="boolean" defaultValue="false">
+                                                    <caption>Set As Placeholder</caption>
+                                                    <display>When this setting is enabled, children matching this rule will have their opacity set to `0`, the hover cursor set to default, and will have the `disabled` and `aria-disabled` attributes applied. This allows these children to continue reserving the space they take up but makes them functionally non-existant.
+                                                </property>
+                                            </propertyGroup>
+                                        </properties>
+                                    </property>
+                                </propertyGroup>
+                                <propertyGroup caption="Events">
+                                    <property key="col_onClick" type="action">
+                                        <caption>On Column Click</caption>
+                                        <description/>
+                                    </property>
+                                </propertyGroup>
+                                <propertyGroup caption="Styling">
+                                    <property key="col_visibility" type="expression" required="false">
+                                        <caption>Visibility</caption>
+                                        <description/>
+                                        <returnType type="Boolean"/>
+                                    <property>
+                                    <property key="col_class" type="string" required="false">
+                                        <caption>Class</caption>
+                                        <description/>
+                                    </property>
+                                    <property key="col_style" type="string" multiline="true" required="false">
+                                        <caption>Style</caption>
+                                        <description/>
+                                    </property>
+                                    <property key="col_style_dynamic" type="expression" required="false">
+                                        <caption>Dynamic Classes</caption>
+                                        <description/>
+                                        <returnType type="String"/>
+                                    <property>
+                                </propertyGroup>
+                            </properties>
+                        </property>
+                    </propertyGroup>
+                    <propertyGroup caption="Attribute Updates">
+                        <property key="row_childRules" type="object" isList="true" required="false">
+                            <caption>Attribute Update Rules</caption>
+                            <description>Child elements contained within this Container that match one of these rules will have their HTML Attributes updated to the configured values. If this rule applies to multiple rows, it should be added to the top-level widget instead. Likewise, if this rule applies only to a single column in this row, it should be added to that column.</description>
+                            <properties>
+                                <propertyGroup caption="Rule Configuration">
+                                    <property key="row_childRule_selector" type="textTemplate">
+                                        <caption>Target Selector</caption>
+                                        <description>A valid CSS selector matching only the elements that should be modified by this rule</description>
+                                    </property>
+                                    <property key="row_childRule_attributes" type="object" isList="true" required="false">
+                                        <caption>HTML Attributes<caption>
+                                        <description>These HTML Attributes will be updated on children matching the provided Target Selector</description>
+                                        <properties>
+                                            <propertyGroup caption="Configuration">
+                                                <property key="row_childRule_attribute_name" type="string">
+                                                    <caption>Attribute Name</caption>
+                                                    <description>The name of the Attribute to be updated on children matching this rule</description>
+                                                </property>
+                                                <property key="row_childRule_attribute_method" type="enumeration" defaultValue="override">
+                                                    <caption>Update Method</caption>
+                                                    <description>The method that should be used when updating this attribute. `Override` will wipe the current value and set the configured value in its place. `Apppend` will space append the configured value to the end of the normal attribute value. `Disabled` will do nothing and this attribute will not be updated.</description>
+                                                    <enumerationValues>
+                                                        <enumerationValue key="override">Override</enumerationValue>
+                                                        <enumerationValue key="append">Append</enumerationValue>
+                                                        <enumerationValue key="disabled">Disabled</enumerationValue>
+                                                    </enumerationValues>
+                                                </property>
+                                                <property key="row_childRule_attribute_value" type="textTemplate">
+                                                    <caption>Updated Value</caption>
+                                                    <description>The targeted attribute will be updated to this value using the configured method</description>
+                                                </property>
+                                                <property key="row_childRule_attribute_condition" type="expression">
+                                                    <caption>Update Condition</caption>
+                                                    <description>This attribute will only be updated when this expression returns `true`</description>
+                                                    <returnType type="Boolean"/>
+                                                </property>
+                                            </propertyGroup>
+                                        </properties>
+                                    </property>
+                                    <property key="row_childRule_setAsPlaceholder" type="boolean" defaultValue="false">
+                                        <caption>Set As Placeholder</caption>
+                                        <display>When this setting is enabled, children matching this rule will have their opacity set to `0`, the hover cursor set to default, and will have the `disabled` and `aria-disabled` attributes applied. This allows these children to continue reserving the space they take up but makes them functionally non-existant.
+                                    </property>
+                                </propertyGroup>
+                            </properties>
+                        </property>
+                    </propertyGroup>
+                    <propertyGroup caption="Events">
+                        <property key="row_onClick" type="action">
+                            <caption>On Row Click</caption>
+                            <description/>
+                        </property>
+                    </propertyGroup>
+                    <propertyGroup caption="Styling">
+                        <property key="row_visibility" type="expression" required="false">
+                            <caption>Visibility</caption>
+                            <description/>
+                            <returnType type="Boolean"/>
+                        <property>
+                        <property key="row_class" type="string" required="false">
+                            <caption>Class</caption>
+                            <description/>
+                        </property>
+                        <property key="row_style" type="string" multiline="true" required="false">
+                            <caption>Style</caption>
+                            <description/>
+                        </property>
+                        <property key="row_style_dynamic" type="expression" required="false">
+                            <caption>Dynamic Classes</caption>
+                            <description/>
+                            <returnType type="String"/>
+                        <property>
+                    </propertyGroup>
+                </properties>
+            </property>
+        </propertyGroup>
+        <propertyGroup caption="Child Configuration">
+            <property key="childRules" type="object" isList="true" required="false">
+                <caption>Child Update Rules</caption>
+                <description>Child elements contained within this Container that match one of these rules will have their HTML Attributes updated to the configured values. If using Columns and matched child elements only exist within a single row or column, that rule should be added to that row or column instead of the larger widget configuration.</description>
+                <properties>
+                    <propertyGroup caption="Rule Configuration">
+                        <property key="childRule_selector" type="textTemplate">
+                            <caption>Target Selector</caption>
+                            <description>A valid CSS selector matching only the elements that should be modified by this rule</description>
+                        </property>
+                        <property key="childRule_attributes" type="object" isList="true" required="false">
+                            <caption>HTML Attributes<caption>
+                            <description>These HTML Attributes will be updated on children matching the provided Target Selector</description>
+                            <properties>
+                                <propertyGroup caption="Configuration">
+                                    <property key="childRule_attribute_name" type="string">
+                                        <caption>Attribute Name</caption>
+                                        <description>The name of the Attribute to be updated on children matching this rule</description>
+                                    </property>
+                                    <property key="childRule_attribute_method" type="enumeration" defaultValue="override">
+                                        <caption>Update Method</caption>
+                                        <description>The method that should be used when updating this attribute. `Override` will wipe the current value and set the configured value in its place. `Apppend` will space append the configured value to the end of the normal attribute value. `Disabled` will do nothing and this attribute will not be updated.</description>
+                                        <enumerationValues>
+                                            <enumerationValue key="override">Override</enumerationValue>
+                                            <enumerationValue key="append">Append</enumerationValue>
+                                            <enumerationValue key="disabled">Disabled</enumerationValue>
+                                        </enumerationValues>
+                                    </property>
+                                    <property key="childRule_attribute_value" type="textTemplate">
+                                        <caption>Updated Value</caption>
+                                        <description>The targeted attribute will be updated to this value using the configured method</description>
+                                    </property>
+                                    <property key="childRule_attribute_condition" type="expression" default="true">
+                                        <caption>Update Condition</caption>
+                                        <description>This attribute will only be updated when this expression returns `true`</description>
+                                        <returnType type="Boolean"/>
+                                    </property>
+                                </propertyGroup>
+                            </properties>
+                        </property>
+                        <property key="childRule_setAsPlaceholder" type="boolean" defaultValue="false">
+                            <caption>Set As Placeholder</caption>
+                            <display>When this setting is enabled, children matching this rule will have their opacity set to `0`, the hover cursor set to default, and will have the `disabled` and `aria-disabled` attributes applied. This allows these children to continue reserving the space they take up but makes them functionally non-existant.
+                        </property>
+                    </propertyGroup>
+                </properties>
+            </property>
+        </propertyGroup>
+        <propertyGroup caption="Tooltip">
+            <property key="tooltip_enabled" type="expression" default="false">
+                <caption>Tooltip Enable Condition</caption>
+                <description>The tooltip will be enabled when this expression returns true. This expression can be set to a fixed `true` value to make it accessible at all times.</description>
+                <returnType type="Boolean"/>
+            </property>
+            <property key="tooltip_mode" type="enumeration" default="onHover">
+                <caption>Visibility Type</caption>
+                <description>The conditions during which the tooltip should be visible in the client</description>
+                <enumerationValues>
+                    <enumerationValue key="onHover">On Hover/Focus</enumerationValue>
+                    <enumerationValue key="onClick">On Click</enumerationValue>
+                    <enumerationValue key="onHoverClick">On Hover/Focus + On Click</enumerationValue>
+                    <enumerationValue key="always">Always</enumerationValue>
+                </enumerationValues>
+            </property>
+            <property key="tooltip_contentType" type="enumeration" default="text">
+                <caption>Content Type</caption>
+                <description>Whether the tooltip for this container should consist of configured text (`Text`) or child widgets (`Custom`)
+                <enumerationValues>
+                    <enumerationValue key="text">Text</enumerationValue>
+                    <enumerationValue key="custom">Custom</enumerationValue>
+                </enumerationValues>
+            </property>
+            <property key="tooltip_text" type="textTemplate" required="false">
+                <caption>Text Content</caption>
+                <description>This text will be displayed within the tooltip</description>
+            </property>
+            <property key="tooltip_position" type="enumeration" default="top">
+                <caption>Relative Position</caption>
+                <description>The position of the tooltip relative to this Container</description>
+                <enumerationValues>
+                    <enumerationValue key="above">Above</enumerationValue>
+                    <enumerationValue key="below">Below</enumerationValue>
+                    <enumerationValue key="left">To Left</enumerationValue>
+                    <enumerationValue key="right">To Right</enumerationValue>
+                </enumerationValues>
+            </property>
+            <property key="tooltip_arrowAllignment" type="enumeration" default="center">
+                <caption>Arrow Alignment</caption>
+                <description>The alignment of the tooltip context arrow relative to the tooltip body. The top and left positions correspond to `At Start` while the bottom and right positions correspond to `At End`.</description>
+                <enumerationValues>
+                    <enumerationValue key="start">At Start</enumerationValue>
+                    <enumerationValue key="middle">In Middle</enumerationValue>
+                    <enumerationValue key="end">At End</enumerationValue>
+                </enumerationValues>
+            </property>
+            <property key="tooltip_content" type="widgets" required="false">
+                <caption>Tooltip Content</caption>
+                <description>These widgets will be rendered inside this tooltip</description>
+            </property>
+        </propertyGroup>
+        <propertyGroup caption="Content Scaling">
+            <property key="scaling_enabled" type="boolean" defaultValue="false">
+                <caption>Enable Content Scaling</caption>
+                <description>When enabled, content inside this Container can be uniformly scaled by a set of scale factors at different width breakpoints. This is useful when embedding unresponsive content inside a Mendix Application (such as a ReCaptcha).
+            </property>
+            <property key="scaling_reference" type="enumeration" defaultValue="widget">
+                <caption>Breakpoint Reference<caption>
+                <description>The reference element for which the width will be used for determining the applicable breakpoint. When set to `This Widget`, the width of this widget will be used. When set to `Window`, the width of the window will be used.</description>
+                <enumerationValues>
+                    <enumerationValue key="widget">This Widget</enumerationValue>
+                    <enumerationValue key="window">Window<enumerationValue>
+                </enumerationValues>
+            </property>
+            <property key="scaling_breakpoints" type="object" isList="true" required="false">
+                <caption>Scaling Breakpoints</caption>
+                <description>The smallest applicable breakpoint will be applied to this Container's content</description>
+                <properties>
+                    <propertyGroup caption="Breakpoint Configuration">
+                        <property key="breakpoint_maxWidth" type="integer" default="512">
+                            <caption>Maximum Width</caption>
+                            <description>The maximum reference width (in px) for which this breakpoint is applicable</description>
+                        </property>
+                        <property key="breakpoint_scaleFactor" type="integer" default="1">
+                            <caption>Scale Factor</caption>
+                            <description>A decimal representing the scale factor to be applied where `1` is equivalent to the default scaling</description>
+                        </property>
+                    </propertyGroup>
+                </properties>
+            </property>
+        </propertyGroup>
+        <propertyGroup caption="Common">
+            <systemProperty key="Name"/>
+            <systemProperty key="TabIndex"/>
+            <systemProperty key="Visibility"/>\
+            <property key="content" type="widgets" required="false">
+                <caption>Top-level Content</caption>
+                <description>The widgets rendered at the top level when a Row/Column layout is not used</description>
+            </property>
+        </propertyGroup>
+    </properties>
+</widget>
