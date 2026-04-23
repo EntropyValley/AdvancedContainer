@@ -68,7 +68,7 @@
                     <description>The widget dropzone used for the Context Menu when not configured using the list property</description>
                 </property>
                 <property key="contextMenu_mode" type="enumeration" defaultValue="list">
-                    <caption>Context Menu Mode<caption>
+                    <caption>Context Menu Mode</caption>
                     <description>Whether to configure the context menu through a configuration list or through a single widget dropzone</description>
                     <enumerationValues>
                         <enumerationValue key="list">Configuration List</enumerationValue>
@@ -105,7 +105,7 @@
                     <propertyGroup caption="Row Settings">
                         <property key="row_columnAlignment" type="enumeration" defaultValue="top">
                             <caption>Default Column Alignment</caption>
-                            <description>The default vertical alignment of widgets inside one of this row's columns<description>
+                            <description>The default vertical alignment of widgets inside one of this row's columns</description>
                             <enumerationValues>
                                 <enumerationValue key="top">Top</enumerationValue>
                                 <enumerationValue key="center">Center</enumerationValue>
@@ -114,11 +114,11 @@
                         </property>
                         <property key="row_columnSpacing" type="boolean" defaultValue="true">
                             <caption>Spacing Between Columns</caption>
-                            <description>Whether child columns should be separated from each other by a fixed spacing value<description>
+                            <description>Whether child columns should be separated from each other by a fixed spacing value</description>
                         </property>
                         <property key="row_columnSpacing_value" type="enumeration" defaultValue="m">
                             <caption>Column Spacing Value</caption>
-                            <description>The amount of spacing that should be added between each column<description>
+                            <description>The amount of spacing that should be added between each column</description>
                             <enumerationValues>
                                 <enumerationValue key="sm">Small</enumerationValue>
                                 <enumerationValue key="med">Medium</enumerationValue>
@@ -128,13 +128,13 @@
                         </property>
                         <property key="row_columnSpacing_value_custom" type="string" defaultValue="16px" required="false">
                             <caption>Custom Spacing Value</caption>
-                            <description>A CSS Expression providing the width between two columns on a given display row<description>
+                            <description>A CSS Expression providing the width between two columns on a given display row</description>
                         </property>
                     </propertyGroup>
                     <propertyGroup caption="Columns">
                         <property key="row_columns" type="object" isList="true" required="true">
                             <caption>Columns</caption>
-                            <description>Individual Columns contained within this logical Row<description>
+                            <description>Individual Columns contained within this logical Row</description>
                             <properties>
                                 <propertyGroup caption="Column Settings">
                                     <property key="col_content" type="widgets" required="false">
@@ -143,7 +143,7 @@
                                     </property>
                                     <property key="col_alignment" type="enumeration" defaultValue="default">
                                         <caption>Column Alignment</caption>
-                                        <description>The vertical alignment of widgets within this Column<description>
+                                        <description>The vertical alignment of widgets within this Column</description>
                                         <enumerationValues>
                                             <enumerationValue key="default">Row Default</enumerationValue>
                                             <enumerationValue key="top">Top</enumerationValue>
@@ -249,7 +249,7 @@
                                                     <description>A valid CSS selector matching only the elements that should be modified by this rule</description>
                                                 </property>
                                                 <property key="col_childRule_attributes" type="object" isList="true" required="false">
-                                                    <caption>HTML Attributes<caption>
+                                                    <caption>HTML Attributes</caption>
                                                     <description>These HTML Attributes will be updated on children matching the provided Target Selector</description>
                                                     <properties>
                                                         <propertyGroup caption="Configuration">
@@ -280,7 +280,7 @@
                                                 </property>
                                                 <property key="col_childRule_setAsPlaceholder" type="boolean" defaultValue="false">
                                                     <caption>Set As Placeholder</caption>
-                                                    <display>When this setting is enabled, children matching this rule will have their opacity set to `0`, the hover cursor set to default, and will have the `disabled` and `aria-disabled` attributes applied. This allows these children to continue reserving the space they take up but makes them functionally non-existant.
+                                                    <description>When this setting is enabled, children matching this rule will have their opacity set to `0`, the hover cursor set to default, and will have the `disabled` and `aria-disabled` attributes applied. This allows these children to continue reserving the space they take up but makes them functionally non-existant.</description>
                                                 </property>
                                             </propertyGroup>
                                         </properties>
@@ -297,7 +297,7 @@
                                         <caption>Visibility</caption>
                                         <description/>
                                         <returnType type="Boolean"/>
-                                    <property>
+                                    </property>
                                     <property key="col_class" type="string" required="false">
                                         <caption>Class</caption>
                                         <description/>
@@ -310,7 +310,7 @@
                                         <caption>Dynamic Classes</caption>
                                         <description/>
                                         <returnType type="String"/>
-                                    <property>
+                                    </property>
                                 </propertyGroup>
                             </properties>
                         </property>
@@ -326,7 +326,7 @@
                                         <description>A valid CSS selector matching only the elements that should be modified by this rule</description>
                                     </property>
                                     <property key="row_childRule_attributes" type="object" isList="true" required="false">
-                                        <caption>HTML Attributes<caption>
+                                        <caption>HTML Attributes</caption>
                                         <description>These HTML Attributes will be updated on children matching the provided Target Selector</description>
                                         <properties>
                                             <propertyGroup caption="Configuration">
@@ -357,7 +357,7 @@
                                     </property>
                                     <property key="row_childRule_setAsPlaceholder" type="boolean" defaultValue="false">
                                         <caption>Set As Placeholder</caption>
-                                        <display>When this setting is enabled, children matching this rule will have their opacity set to `0`, the hover cursor set to default, and will have the `disabled` and `aria-disabled` attributes applied. This allows these children to continue reserving the space they take up but makes them functionally non-existant.
+                                        <description>When this setting is enabled, children matching this rule will have their opacity set to `0`, the hover cursor set to default, and will have the `disabled` and `aria-disabled` attributes applied. This allows these children to continue reserving the space they take up but makes them functionally non-existant.</description>
                                     </property>
                                 </propertyGroup>
                             </properties>
@@ -374,7 +374,7 @@
                             <caption>Visibility</caption>
                             <description/>
                             <returnType type="Boolean"/>
-                        <property>
+                        </property>
                         <property key="row_class" type="string" required="false">
                             <caption>Class</caption>
                             <description/>
@@ -387,7 +387,7 @@
                             <caption>Dynamic Classes</caption>
                             <description/>
                             <returnType type="String"/>
-                        <property>
+                        </property>
                     </propertyGroup>
                 </properties>
             </property>
@@ -403,7 +403,7 @@
                             <description>A valid CSS selector matching only the elements that should be modified by this rule</description>
                         </property>
                         <property key="childRule_attributes" type="object" isList="true" required="false">
-                            <caption>HTML Attributes<caption>
+                            <caption>HTML Attributes</caption>
                             <description>These HTML Attributes will be updated on children matching the provided Target Selector</description>
                             <properties>
                                 <propertyGroup caption="Configuration">
@@ -424,7 +424,7 @@
                                         <caption>Updated Value</caption>
                                         <description>The targeted attribute will be updated to this value using the configured method</description>
                                     </property>
-                                    <property key="childRule_attribute_condition" type="expression" default="true">
+                                    <property key="childRule_attribute_condition" type="expression" defaultValue="true">
                                         <caption>Update Condition</caption>
                                         <description>This attribute will only be updated when this expression returns `true`</description>
                                         <returnType type="Boolean"/>
@@ -434,19 +434,19 @@
                         </property>
                         <property key="childRule_setAsPlaceholder" type="boolean" defaultValue="false">
                             <caption>Set As Placeholder</caption>
-                            <display>When this setting is enabled, children matching this rule will have their opacity set to `0`, the hover cursor set to default, and will have the `disabled` and `aria-disabled` attributes applied. This allows these children to continue reserving the space they take up but makes them functionally non-existant.
+                            <description>When this setting is enabled, children matching this rule will have their opacity set to `0`, the hover cursor set to default, and will have the `disabled` and `aria-disabled` attributes applied. This allows these children to continue reserving the space they take up but makes them functionally non-existant.</description>
                         </property>
                     </propertyGroup>
                 </properties>
             </property>
         </propertyGroup>
         <propertyGroup caption="Tooltip">
-            <property key="tooltip_enabled" type="expression" default="false">
+            <property key="tooltip_enabled" type="expression" defaultValue="false">
                 <caption>Tooltip Enable Condition</caption>
                 <description>The tooltip will be enabled when this expression returns true. This expression can be set to a fixed `true` value to make it accessible at all times.</description>
                 <returnType type="Boolean"/>
             </property>
-            <property key="tooltip_mode" type="enumeration" default="onHover">
+            <property key="tooltip_mode" type="enumeration" defaultValue="onHover">
                 <caption>Visibility Type</caption>
                 <description>The conditions during which the tooltip should be visible in the client</description>
                 <enumerationValues>
@@ -456,9 +456,9 @@
                     <enumerationValue key="always">Always</enumerationValue>
                 </enumerationValues>
             </property>
-            <property key="tooltip_contentType" type="enumeration" default="text">
+            <property key="tooltip_contentType" type="enumeration" defaultValue="text">
                 <caption>Content Type</caption>
-                <description>Whether the tooltip for this container should consist of configured text (`Text`) or child widgets (`Custom`)
+                <description>Whether the tooltip for this container should consist of configured text (`Text`) or child widgets (`Custom`)</description>
                 <enumerationValues>
                     <enumerationValue key="text">Text</enumerationValue>
                     <enumerationValue key="custom">Custom</enumerationValue>
@@ -468,7 +468,7 @@
                 <caption>Text Content</caption>
                 <description>This text will be displayed within the tooltip</description>
             </property>
-            <property key="tooltip_position" type="enumeration" default="top">
+            <property key="tooltip_position" type="enumeration" defaultValue="top">
                 <caption>Relative Position</caption>
                 <description>The position of the tooltip relative to this Container</description>
                 <enumerationValues>
@@ -478,7 +478,7 @@
                     <enumerationValue key="right">To Right</enumerationValue>
                 </enumerationValues>
             </property>
-            <property key="tooltip_arrowAllignment" type="enumeration" default="center">
+            <property key="tooltip_arrowAllignment" type="enumeration" defaultValue="center">
                 <caption>Arrow Alignment</caption>
                 <description>The alignment of the tooltip context arrow relative to the tooltip body. The top and left positions correspond to `At Start` while the bottom and right positions correspond to `At End`.</description>
                 <enumerationValues>
@@ -495,14 +495,14 @@
         <propertyGroup caption="Content Scaling">
             <property key="scaling_enabled" type="boolean" defaultValue="false">
                 <caption>Enable Content Scaling</caption>
-                <description>When enabled, content inside this Container can be uniformly scaled by a set of scale factors at different width breakpoints. This is useful when embedding unresponsive content inside a Mendix Application (such as a ReCaptcha).
+                <description>When enabled, content inside this Container can be uniformly scaled by a set of scale factors at different width breakpoints. This is useful when embedding unresponsive content inside a Mendix Application (such as a ReCaptcha).</description>
             </property>
             <property key="scaling_reference" type="enumeration" defaultValue="widget">
-                <caption>Breakpoint Reference<caption>
+                <caption>Breakpoint Reference</caption>
                 <description>The reference element for which the width will be used for determining the applicable breakpoint. When set to `This Widget`, the width of this widget will be used. When set to `Window`, the width of the window will be used.</description>
                 <enumerationValues>
                     <enumerationValue key="widget">This Widget</enumerationValue>
-                    <enumerationValue key="window">Window<enumerationValue>
+                    <enumerationValue key="window">Window</enumerationValue>
                 </enumerationValues>
             </property>
             <property key="scaling_breakpoints" type="object" isList="true" required="false">
@@ -510,11 +510,11 @@
                 <description>The smallest applicable breakpoint will be applied to this Container's content</description>
                 <properties>
                     <propertyGroup caption="Breakpoint Configuration">
-                        <property key="breakpoint_maxWidth" type="integer" default="512">
+                        <property key="breakpoint_maxWidth" type="integer" defaultValue="512">
                             <caption>Maximum Width</caption>
                             <description>The maximum reference width (in px) for which this breakpoint is applicable</description>
                         </property>
-                        <property key="breakpoint_scaleFactor" type="integer" default="1">
+                        <property key="breakpoint_scaleFactor" type="integer" defaultValue="1">
                             <caption>Scale Factor</caption>
                             <description>A decimal representing the scale factor to be applied where `1` is equivalent to the default scaling</description>
                         </property>
@@ -525,7 +525,7 @@
         <propertyGroup caption="Common">
             <systemProperty key="Name"/>
             <systemProperty key="TabIndex"/>
-            <systemProperty key="Visibility"/>\
+            <systemProperty key="Visibility"/>
             <property key="content" type="widgets" required="false">
                 <caption>Top-level Content</caption>
                 <description>The widgets rendered at the top level when a Row/Column layout is not used</description>
